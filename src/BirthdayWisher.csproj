@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BirthdayWisher</RootNamespace>
+    <AssemblyName>BirthdayWisher</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MailKit: cross-platform, RFC-compliant SMTP/IMAP library (replaces System.Net.Mail) -->
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <!-- Scriban: fast, safe Liquid/Scriban template engine for rendering HTML email bodies -->
+    <PackageReference Include="Scriban" Version="7.2.0" />
+  </ItemGroup>
+
+  <!-- Copy the HTML template to the output directory so it's readable at runtime -->
+  <ItemGroup>
+    <None Update="Templates\BirthdayEmail.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

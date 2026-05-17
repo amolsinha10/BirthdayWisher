@@ -1,0 +1,25 @@
+## .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+## NuGet
+*.nupkg
+*.nuspec
+packages/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Rider / JetBrains
+.idea/
+
+## Secrets — never commit these
+*.env
+.env
+secrets.json
+run.ps1

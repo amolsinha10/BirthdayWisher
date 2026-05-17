@@ -1,0 +1,37 @@
+name: Birthday Wisher
+
+on:
+  # 03:30 UTC = 09:00 AM IST (UTC+5:30) — runs every day
+  schedule:
+    - cron: '30 3 * * *'
+  # Allow a manual run from the GitHub Actions UI to test without waiting for tomorrow
+  workflow_dispatch:
+
+jobs:
+  send-birthday-wishes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore src/BirthdayWisher.csproj
+
+      - name: Build (Release)
+        run: dotnet build src/BirthdayWisher.csproj --configuration Release --no-restore
+
+      - name: Run Birthday Wisher
+        run: dotnet run --project src/BirthdayWisher.csproj --configuration Release --no-build
+        env:
+          # These values come from Settings → Secrets and variables → Actions
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_NAME: ${{ secrets.SENDER_NAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # GITHUB_WORKSPACE is set automatically by Actions to the repo root
+          GITHUB_WORKSPACE: ${{ github.workspace }}

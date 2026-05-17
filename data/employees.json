@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 1,
+    "Name": "Amol Sinha",
+    "Email": "amolsinha45@gmail.com",
+    "DateOfBirth": "2001-05-17",
+    "Department": "Engineering",
+    "TeamName": "Shared Services Team",
+    "Role": "Associate Software Engineer"
+  },
+  {
+    "Id": 2,
+    "Name": "Divyanshu",
+    "Email": "bob.smith@example.com",
+    "DateOfBirth": "2001-05-18",
+    "Department": "Finance",
+    "TeamName": "BDO",
+    "Role": "CA"
+  },
+  {
+    "Id": 3,
+    "Name": "Carol White",
+    "Email": "carol.white@example.com",
+    "DateOfBirth": "1995-07-10",
+    "Department": "Product",
+    "TeamName": "Beta Team",
+    "Role": "Product Manager"
+  },
+  {
+    "Id": 4,
+    "Name": "David Brown",
+    "Email": "david.brown@example.com",
+    "DateOfBirth": "1988-11-05",
+    "Department": "Product",
+    "TeamName": "Beta Team",
+    "Role": "UX Designer"
+  }
+]

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+</head>
+<body style="margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f4f8;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f8;padding:30px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0"
+               style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;
+                      overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+
+          <!-- ── Purple/violet gradient header ── -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#6B21A8,#7C3AED,#A855F7);
+                       padding:44px 30px;text-align:center;">
+              <div style="font-size:52px;margin-bottom:12px;">🎂</div>
+              <h1 style="color:#ffffff;margin:0;font-size:30px;font-weight:700;
+                         letter-spacing:-0.5px;">Happy Birthday!</h1>
+              <p style="color:#E9D5FF;margin:10px 0 0;font-size:16px;">
+                Wishing you a day as wonderful as you are
+              </p>
+            </td>
+          </tr>
+
+          <!-- ── Main body ── -->
+          <tr>
+            <td style="padding:36px 44px;">
+
+              <p style="font-size:17px;color:#1F2937;margin:0 0 18px;">
+                Hi <strong>{{ name }}</strong>,
+              </p>
+
+              <p style="font-size:15px;color:#4B5563;line-height:1.75;margin:0 0 20px;">
+                The entire <strong>{{ team_name }}</strong> team wants to wish you a very
+                <strong>Happy Birthday</strong>! 🎉 Today is your special day, and we hope
+                it is filled with joy, laughter, and everything you love.
+              </p>
+
+              <p style="font-size:15px;color:#4B5563;line-height:1.75;margin:0 0 28px;">
+                Your dedication as <strong>{{ role }}</strong> in the
+                <strong>{{ department }}</strong> department makes a real difference every
+                single day. We are truly lucky to have you on the team!
+              </p>
+
+              <!-- ── Team shoutout box ── -->
+              {{ if team_members != empty }}
+              <table width="100%" cellpadding="0" cellspacing="0"
+                     style="background:#F5F3FF;border-left:4px solid #7C3AED;
+                            border-radius:0 8px 8px 0;margin:0 0 28px;">
+                <tr>
+                  <td style="padding:22px 26px;">
+                    <p style="font-size:13px;font-weight:700;color:#6B21A8;margin:0 0 14px;
+                               text-transform:uppercase;letter-spacing:0.6px;">
+                      Cheers from your {{ team_name }} teammates 🎈
+                    </p>
+                    {{ for member in team_members }}
+                    <p style="font-size:14px;color:#374151;margin:6px 0;">
+                      <strong>{{ member.name }}</strong>
+                      <span style="color:#9CA3AF;"> — </span>
+                      <span style="color:#6B7280;">{{ member.role }}</span>
+                    </p>
+                    {{ end }}
+                  </td>
+                </tr>
+              </table>
+              {{ end }}
+
+              <p style="font-size:15px;color:#4B5563;line-height:1.75;margin:0 0 20px;">
+                Here's to a fantastic year ahead. Celebrate big today — you deserve every
+                bit of it! 🥳
+              </p>
+
+              <p style="font-size:15px;color:#1F2937;margin:0;">
+                With warmest wishes,<br />
+                <strong>The {{ team_name }} Team</strong>
+              </p>
+            </td>
+          </tr>
+
+          <!-- ── Footer ── -->
+          <tr>
+            <td style="background:#F9FAFB;border-top:1px solid #E5E7EB;
+                       padding:18px 44px;text-align:center;">
+              <p style="font-size:12px;color:#9CA3AF;margin:0;">
+                Sent automatically on {{ sent_date }} &middot; Birthday Wisher
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
