@@ -20,6 +20,9 @@ public class EmailService : IEmailService
 
     public async Task SendBirthdayEmailAsync(Employee birthdayPerson, List<Employee> teammates)
     {
+        if (teammates.Count == 0)
+            Console.WriteLine($"⚠️  {birthdayPerson.Name} has no teammates — sending a solo birthday email (no CC).");
+
         // Load and parse the Scriban HTML template from disk
         var templateText = await File.ReadAllTextAsync(_templatePath);
         var template = Template.Parse(templateText);
@@ -64,11 +67,16 @@ public class EmailService : IEmailService
         message.Subject = $"🎂 Happy Birthday, {birthdayPerson.Name}!";
 
         // BodyBuilder creates a multipart/alternative with both HTML and plain-text fallback
+        var textBody = teammates.Count > 0
+            ? $"Happy Birthday, {birthdayPerson.Name}! " +
+              $"Wishing you a wonderful day from your {birthdayPerson.TeamName} team!"
+            : $"Happy Birthday, {birthdayPerson.Name}! " +
+              $"Wishing you a fantastic day — you deserve every bit of it!";
+
         var bodyBuilder = new BodyBuilder
         {
-            HtmlBody  = htmlBody,
-            TextBody  = $"Happy Birthday, {birthdayPerson.Name}! " +
-                        $"Wishing you a wonderful day from your {birthdayPerson.TeamName} team!"
+            HtmlBody = htmlBody,
+            TextBody = textBody
         };
         message.Body = bodyBuilder.ToMessageBody();
 

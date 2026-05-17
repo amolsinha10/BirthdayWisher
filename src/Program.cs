@@ -45,7 +45,10 @@ foreach (var person in birthdayPeople)
     {
         var teammates = employeeService.GetTeammates(person);
         await emailService.SendBirthdayEmailAsync(person, teammates);
-        Console.WriteLine($"✅ Email sent to {person.Name} (CC'd {teammates.Count} teammate(s))");
+        var ccInfo = teammates.Count > 0
+            ? $"CC'd {teammates.Count} teammate(s)"
+            : "no teammates to CC";
+        Console.WriteLine($"✅ Email sent to {person.Name} ({ccInfo})");
     }
     catch (Exception ex)
     {
